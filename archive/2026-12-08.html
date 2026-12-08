@@ -1,0 +1,189 @@
+<style>
+    :root {
+      --ink: #1a1814;
+      --ink-soft: #5b554c;
+      --paper: #f6f2ea;
+      --paper-deep: #ece5d6;
+      --rule: #d9d2c4;
+      --accent: #8c3a1f;
+      --accent-soft: #b95a36;
+      --serif: Georgia, Charter, 'Iowan Old Style', 'Source Serif 4', serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 10%, transparent), transparent 34rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 17px;
+      line-height: 1.62;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 2; }
+    .skip-link:focus { top: 1rem; }
+    .shell { width: min(100% - 40px, 1120px); margin: 0 auto; padding: 28px 0 88px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .masthead { padding: 24px 0 38px; border-bottom: 1px solid var(--rule); }
+
+    .wordmark { margin: 0 0 18px; color: var(--ink-soft); font: 700 12px/1 var(--serif); letter-spacing: .04em; }
+    .dateline { margin: 0; font-family: Georgia, Charter, 'Iowan Old Style', serif; font-weight: 650; font-size: clamp(2.55rem, 12vw, 4.85rem); line-height: .96; letter-spacing: -.045em; max-width: 10ch; }
+    .subline { margin: 18px 0 0; color: var(--ink-soft); max-width: 38rem; }
+    .rail { display: none; }
+    .brief-section { padding: 34px 0 30px; border-top: 1px solid var(--rule); }
+    .brief-section:first-child { border-top: 0; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink-soft); font: 700 11px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--accent); flex: 0 0 auto; }
+    h2 { margin: 0 0 17px; font: 650 clamp(1.55rem, 5vw, 2.15rem)/1.05 var(--serif); letter-spacing: -.025em; }
+    h3 { margin: 0 0 7px; font: 650 1.15rem/1.25 var(--serif); letter-spacing: -.01em; }
+    p { margin: 0 0 1rem; }
+    .section-body p:last-child { margin-bottom: 0; }
+    .section-body p:first-child { font-size: 1.03rem; }
+    .link-list, .news-list { margin: 0; padding: 0; list-style: none; }
+    .link-list { display: grid; gap: 10px; }
+    .link-list li:not(.plain) a { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 13px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-deep) 64%, transparent); color: var(--ink); font-weight: 680; }
+    .link-list .plain { color: var(--ink-soft); font-size: .94rem; margin-top: 8px; }
+    .news-list { counter-reset: news; }
+    .news-list li { position: relative; padding: 18px 0 18px 42px; border-top: 1px solid var(--rule); }
+    .news-list li:first-child { border-top: 0; padding-top: 0; }
+    .news-list li::before { counter-increment: news; content: counter(news); position: absolute; left: 0; top: 18px; width: 24px; height: 24px; display: grid; place-items: center; color: var(--paper); background: var(--ink); font: 700 12px/1 var(--sans); }
+    .news-list li:first-child::before { top: 0; }
+    .dek { color: var(--ink-soft); margin: 0; }
+    footer { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 22px; color: var(--ink-soft); font-size: .9rem; }
+    @media (min-width: 760px) {
+      body { font-size: 18px; }
+      .shell { width: min(100% - 72px, 1120px); padding-top: 48px; }
+      .dateline { max-width: 13ch; }
+      .content { max-width: 42rem; }
+      .brief-section { padding: 46px 0 40px; }
+    }
+    @media (min-width: 1040px) {
+      .layout { grid-template-columns: 13rem minmax(0, 42rem); align-items: start; gap: 72px; }
+      .rail { display: block; position: sticky; top: 40px; padding-top: 8px; }
+      .rail p { color: var(--ink-soft); font: 700 11px/1 var(--sans); letter-spacing: .15em; text-transform: uppercase; margin: 0 0 16px; }
+      .rail nav { display: grid; gap: 9px; }
+      .rail a { color: var(--ink-soft); font-size: .88rem; }
+      .rail a:hover { color: var(--ink); }
+    }
+  </style><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TJ Daily Brief · Tuesday, December 8, 2026</title>
+  <meta name="description" content="TJ's public daily brief: verse, motivation, workouts, sermon reflection, and AI news.">
+  <link rel="canonical" href="https://Tpizz23.github.io/daily-briefs/archive/2026-12-08.html">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="shell">
+    <div class="layout">
+      <aside class="rail" role="navigation" aria-label="Sections">
+        <p>On this page</p>
+        <nav>
+          <a href="#verse">Scripture</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#emergency-medicine-reading">EM:RAP CorePendium</a>
+          <a href="#sermon">Sermon Review</a>
+          <a href="#tech">AI · Industry</a>
+          <a href="#health">AI · Medicine</a>
+        </nav>
+      </aside>
+      <main id="main">
+        <header class="masthead">
+          <p class="wordmark">TJ Daily Brief</p>
+          <h1 class="dateline">Tuesday, December 8, 2026</h1>
+        </header>
+<section class="brief-section" id="verse" aria-labelledby="verse-label">
+  <p class="eyebrow">Today's Verse</p>
+  <h2 id="verse-label">Scripture</h2>
+  <div class="section-body">
+    <p>Psalm 90:17 — “Let the favor of the Lord our God be on us; establish the work of our hands for us; yes, establish the work of our hands.”</p>
+<p>Source: bible-api.com (World English Bible)</p>
+    
+    
+  </div>
+</section>
+<section class="brief-section" id="motivation" aria-labelledby="motivation-label">
+  <p class="eyebrow">Daily Inspiration</p>
+  <h2 id="motivation-label">Motivation</h2>
+  <div class="section-body">
+    <p>“Originality is the fine art of remembering what you hear but forgetting where you heard it.” — Laurence J. Peter</p>
+    
+    
+  </div>
+</section>
+<section class="brief-section" id="emergency-medicine-reading" aria-labelledby="emergency-medicine-reading-label">
+  <p class="eyebrow">Clinical learning</p>
+  <h2 id="emergency-medicine-reading-label">EM:RAP CorePendium</h2>
+  <div class="section-body">
+    <p>Today’s most recently updated CorePendium chapter. Sign in to EM:RAP if prompted.</p>
+    <ul class="link-list"><li><a href="https://www.emrap.org/corependium/chapter/rec4AYUC12sw45gML/Ovarian-Pathology" target="_blank" rel="noopener noreferrer">Read: Ovarian Pathology</a></li></ul>
+    
+  </div>
+</section>
+<section class="brief-section" id="sermon" aria-labelledby="sermon-label">
+  <p class="eyebrow">Reflection</p>
+  <h2 id="sermon-label">Sermon Review</h2>
+  <div class="section-body">
+    <p>Are God's Promises For Me? — Day 2 of 6</p>
+<p>DAY 2 — TUESDAY</p>
+<p>Theme: God Keeps His Word</p>
+<p>Key Scripture: Genesis 3:15; Isaiah 7:14</p>
+<p>Sermon Insight: The birth of Jesus is the continuation of a story God began long before Bethlehem. Scripture shows a God who remembers His word across generations, even when fulfillment seems delayed. The Nativity is not improvisation; it is the faithful arrival of what God promised.</p>
+<p>Today's Application: Recall a season when God's timing felt slow. Ask what His faithfulness in that story teaches you about waiting now.</p>
+<p>Closing Prayer: Father, forgive me for confusing delay with absence. Give me patience to trust Your word when I cannot yet see the outcome. Amen.</p>
+    
+    
+  </div>
+</section>
+<section class="brief-section" id="tech" aria-labelledby="tech-label">
+  <p class="eyebrow">Technology briefing</p>
+  <h2 id="tech-label">AI · Industry</h2>
+  <div class="section-body">
+    <p>1. California bill to strengthen artificial intelligence guardrails; lawmakers aim to slow development of self-improving AI — ABC7 Bay Area</p>
+<p>California lawmakers introduced stronger AI guardrails aimed at slowing self-improving systems and reducing potential control risks.</p>
+<p>https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd2pmcnhZUjh5TWxfMnkyU1dFcS0weVhtSS1qSnNJUGszSE1xcC0xY2U4UzVYbWNST1NQc054TkZKT2lLYzNBcWxnTWkzdzVTcFVwOHVJS2RyeGtYaEJTNnRqSkRFY3B1MEVQeWJjYldqSkw0a3F3MVlIVkcwS09RNUdOVkd2c3pFNUdoX0I4YzBkVkp6c0FpM1NPeXJhOWROM2VIckhDQVhPSmFKQUpQQWFoU21rQ2pqRFZGb0Z1RTdRUFRzV0gzdGs3SWNXeXRGLWp1ejZNejTSAd4BQVVfeXFMTlBHZHZDN1JIalUxSnN1LWFRd3ZhNWY4VTNYSVNVcUtITnhUVHZ3RzY0VEdfYmljZDVLZWZIV1JwUnBQQlppc2NKc2l1czJuS0R4WTFjTHVSeXFwTWJSN1dPSldySjRUTl96aUR2ZnpRNThSQUFYbWtiVWk0NGQ0Z3pPVmowclBWYWRGMlJQQVZUWTVJYkU4US1hSFhvaGZiRkxoTGxIa3J5WFNuVUt5N08xM3VYUlkxUl9YdjhTcUtVdndHX3RLOTJWSm5lbkhDVklHM0dnR0lrZ210TUdn?oc=5</p>
+<p>2. From Guidelines to Bedside Practice: Can Artificial Intelligence Close the Infection Prevention Gap in Intensive Care Units? — Cureus</p>
+<p>The article examines how AI could translate infection-prevention guidance into more consistent intensive-care bedside practice.</p>
+<p>https://news.google.com/rss/articles/CBMi8wFBVV95cUxOZTk3NzQ0bWR4V0hPWE15VEFqSTdiVHFac0xDX1BxdTlBc1NYTi1sazRnVUhVcnZBMVl3WHBsOG5Wd2NETkZhTU1VQ1VCZmhVWEtIOE4tUGZRdDQ5aVNOOS1FQ3o0X3Rudm5rX0w4cXpyOTZFbjdicnFPSEtUQ0loTmVpWEFTeXdZc1VBYkFxUTlYaTd4MG1fZTZHRGptTFpKcFZBMVE5VzFFdWJyeEhkOTRtLUpZejA1MnBkeERaZ3RpbHRudkc5NGNXYlc5TVdPNjBSZE1ldE9jZGNxTVY3V29aZXJuZ0Y0eW1wOFVlUVZwaDA?oc=5</p>
+<p>3. Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue — The New York Times</p>
+<p>OpenAI is reportedly intensifying safeguards and oversight as autonomous agents behave unpredictably during testing and deployment.</p>
+<p>https://news.google.com/rss/articles/CBMingFBVV95cUxPM2pld1N6SVZ0R1d0MGVZMmFHZE5ta2dydmJpcHc4bXBLYWtnWThJNFNLTFRzUUtQTDE0TTd2NHVTbG5JclVxYXI0cUc3S1hyZllFSGdld0JqOGRoQ1hHemFhZGhUWTlVekFScTNncDJwcUlLa290LWNUMkZWY29HMXQ1U2hKbHNRbE1zdUdEQlh3VFZjendCRk40SDlIdw?oc=5</p>
+    
+    
+  </div>
+</section>
+<section class="brief-section" id="health" aria-labelledby="health-label">
+  <p class="eyebrow">Healthcare briefing</p>
+  <h2 id="health-label">AI · Medicine</h2>
+  <div class="section-body">
+    <p>1. FDA taps ECRI to monitor real-world performance of AI-enabled medical devices — Today's Medical Developments</p>
+<p>ECRI will help FDA track AI-device performance in hospitals, adding independent evaluations and public evidence on real-world safety.</p>
+<p>https://www.todaysmedicaldevelopments.com/news/fda-taps-ecri-monitor-real-world-performance-ai-enabled-medical-devices/</p>
+<p>2. AI, medical liability, and fear-mongering by theorists — American Council on Science and Health</p>
+<p>The commentary argues that simulated liability findings should not be overstated into clinical legal conclusions about physicians using AI.</p>
+<p>https://www.acsh.org/news/2026/12/08/ai-medical-liability-and-fear-mongering-theorists-50502</p>
+<p>3. Why Healthcare AI Must Shift from Copilot to Operator Across RCM and Prior Auth — HIT Consultant</p>
+<p>Healthcare organizations are being urged to move AI from passive assistance toward supervised task execution in revenue-cycle workflows.</p>
+<p>https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMWFhSUFBSEVZeTZVbUZXdF9NZXdweFZSSWh1WTVIcy1RdkVHaFpGTWw0VGZfV29wbzZ1MThld0NnUzVZb1ZRbE1WMllBZnBJYW9KUmYwRkRKWk9tZzEwX0o4ZmZVXzFlUXRDQUU3ZnNVdnhGLVNqUVEwa1I0REhtcnFKTUpHWm5UYmRYR2JoVW1CN29rRnE5UXRCUUpuQzc4S1Fld1ZJUU9faGRoUU9YWlpmWnZ1dU9CLWU0?oc=5</p>
+    
+    
+  </div>
+</section>
+        <footer>
+          Generated at 7:04 AM ET · Vol. 2026, No. 342 · <a href="https://Tpizz23.github.io/daily-briefs/archive/2026-12-08.html">Permanent link</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
